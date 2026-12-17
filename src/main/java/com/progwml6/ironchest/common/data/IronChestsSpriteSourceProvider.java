@@ -16,7 +16,7 @@ import static net.minecraft.data.AtlasIds.CHESTS;
 public class IronChestsSpriteSourceProvider extends SpriteSourceProvider {
 
   public IronChestsSpriteSourceProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
-    super(output, lookupProvider, IronChests.MODID);
+    super(output, lookupProvider);
   }
 
   @Override

@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.Blocks;
 public class IronChestsModelProvider extends ModelProvider {
 
   public IronChestsModelProvider(PackOutput output) {
-    super(output, IronChests.MODID);
+    super(output);
   }
 
   @Override

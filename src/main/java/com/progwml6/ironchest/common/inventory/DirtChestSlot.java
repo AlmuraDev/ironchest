@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Blocks;
 public class DirtChestSlot extends Slot {
 
   public DirtChestSlot(Container inventoryIn, int slotIndex, int xPosition, int yPosition) {
-    super(inventoryIn, slotIndex, xPosition, yPosition);
+    super(inventoryIn, slotIndex, xPosition, yPosition, Slot.Section.CONTAINER);
   }
 
   @Override

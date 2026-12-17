@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 public class IronChestsLanguageProvider extends LanguageProvider {
 
   public IronChestsLanguageProvider(PackOutput output) {
-    super(output, IronChests.MODID, "en_us");
+    super(output, "en_us");
   }
 
   @Override

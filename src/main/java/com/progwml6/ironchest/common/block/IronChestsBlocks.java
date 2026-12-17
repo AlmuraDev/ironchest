@@ -21,7 +21,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -34,8 +34,8 @@ public class IronChestsBlocks {
 
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(IronChests.MODID);
 
-  static final BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL);
-  static final BlockBehaviour.Properties obsidianProperties = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(SoundType.METAL).strength(3.0F, 1200.0F);
+  static final BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(BlockSoundSets.METAL);
+  static final BlockBehaviour.Properties obsidianProperties = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F).sound(BlockSoundSets.METAL).strength(3.0F, 1200.0F);
 
   public static final DeferredBlock<IronChestBlock> IRON_CHEST = registerWithItem("iron_chest", IronChestBlock::new, () -> properties, IronChestsTypes.IRON, false);
   public static final DeferredBlock<GoldChestBlock> GOLD_CHEST = registerWithItem("gold_chest", GoldChestBlock::new, () -> properties, IronChestsTypes.GOLD, false);

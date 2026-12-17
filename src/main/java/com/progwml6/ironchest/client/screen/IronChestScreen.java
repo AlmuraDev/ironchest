@@ -5,7 +5,7 @@ import com.progwml6.ironchest.common.inventory.IronChestMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -31,18 +31,11 @@ public class IronChestScreen extends AbstractContainerScreen<IronChestMenu> impl
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-    this.extractBackground(graphics, mouseX, mouseY, a);
-    super.extractRenderState(graphics, mouseX, mouseY, a);
-    this.extractTooltip(graphics, mouseX, mouseY);
-  }
-
-  @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-    super.extractBackground(graphics, mouseX, mouseY, a);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     int x = (this.width - this.imageWidth) / 2;
     int y = (this.height - this.imageHeight) / 2;
 
-    graphics.blit(RenderPipelines.GUI_TEXTURED, this.chestType.guiTexture, x, y, 0, 0, this.imageWidth, this.imageHeight, this.textureXSize, this.textureYSize);
+    graphics.blit(GuiPipeline.TEXTURED, this.chestType.guiTexture, x, y, 0, 0, this.imageWidth, this.imageHeight, this.textureXSize, this.textureYSize);
   }
 }

@@ -66,15 +66,15 @@ public class IronChests {
   }
 
   public void gatherData(GatherDataEvent.Client event) {
-    event.createProvider(output -> new PackMetadataGenerator(output)
+    event.addProvider(output -> new PackMetadataGenerator(output)
       .add(PackMetadataSection.SERVER_TYPE, new PackMetadataSection(
         Component.translatable("pack.ironchests.description"),
         new InclusiveRange<>(DetectedVersion.BUILT_IN.packVersion(PackType.SERVER_DATA)))));
 
-    event.createProvider(IronChestsBlockTags::new);
-    event.createProvider(IronChestsSpriteSourceProvider::new);
-    event.createProvider(IronChestsLanguageProvider::new);
-    event.createProvider(IronChestsModelProvider::new);
+    event.addProvider(IronChestsBlockTags::new);
+    event.addProvider(IronChestsSpriteSourceProvider::new);
+    event.addProvider(IronChestsLanguageProvider::new);
+    event.addProvider(IronChestsModelProvider::new);
   }
 
   public void setupPackets(RegisterPayloadHandlersEvent event) {

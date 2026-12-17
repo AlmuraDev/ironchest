@@ -92,7 +92,7 @@ public class IronChestMenu extends AbstractContainerMenu {
     } else {
       for (int chestRow = 0; chestRow < chestType.getRowCount(); chestRow++) {
         for (int chestCol = 0; chestCol < chestType.rowLength; chestCol++) {
-          this.addSlot(new Slot(inventory, chestCol + chestRow * chestType.rowLength, 12 + chestCol * 18, 18 + chestRow * 18));
+          this.addSlot(new Slot(inventory, chestCol + chestRow * chestType.rowLength, 12 + chestCol * 18, 18 + chestRow * 18, Slot.Section.CONTAINER));
         }
       }
     }
@@ -101,13 +101,13 @@ public class IronChestMenu extends AbstractContainerMenu {
 
     for (int playerInvRow = 0; playerInvRow < 3; playerInvRow++) {
       for (int playerInvCol = 0; playerInvCol < 9; playerInvCol++) {
-        this.addSlot(new Slot(playerInventory, playerInvCol + playerInvRow * 9 + 9, leftCol + playerInvCol * 18, chestType.ySize - (4 - playerInvRow) * 18 - 10));
+        this.addSlot(new Slot(playerInventory, playerInvCol + playerInvRow * 9 + 9, leftCol + playerInvCol * 18, chestType.ySize - (4 - playerInvRow) * 18 - 10, Slot.Section.INVENTORY));
       }
 
     }
 
     for (int hotHarSlot = 0; hotHarSlot < 9; hotHarSlot++) {
-      this.addSlot(new Slot(playerInventory, hotHarSlot, leftCol + hotHarSlot * 18, chestType.ySize - 24));
+      this.addSlot(new Slot(playerInventory, hotHarSlot, leftCol + hotHarSlot * 18, chestType.ySize - 24, Slot.Section.HOTBAR));
     }
   }
 

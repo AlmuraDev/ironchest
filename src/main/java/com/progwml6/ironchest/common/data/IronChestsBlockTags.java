@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
 public class IronChestsBlockTags extends BlockTagsProvider {
 
   public IronChestsBlockTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
-    super(output, lookup, IronChests.MODID);
+    super(output, lookup);
   }
 
   @Override
@@ -120,7 +120,7 @@ public class IronChestsBlockTags extends BlockTagsProvider {
 
     public IronChestsBlockTags.Appender add(Block... blocks) {
       for (Block block : blocks) {
-        add(BuiltInRegistries.BLOCK.wrapAsHolder(block).getKey());
+        add(block.builtInRegistryHolder().key());
       }
       return this;
     }

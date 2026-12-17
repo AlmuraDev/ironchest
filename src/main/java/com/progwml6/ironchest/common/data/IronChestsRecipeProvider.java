@@ -41,7 +41,7 @@ public class IronChestsRecipeProvider extends RecipeProvider {
 
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsBlocks.COPPER_CHEST.get())
       .define('M', Tags.Items.INGOTS_COPPER)
-      .define('S', Tags.Items.CHESTS_WOODEN)
+      .define('S', Tags.BlockItems.CHESTS_WOODEN.item())
       .pattern("MMM")
       .pattern("MSM")
       .pattern("MMM")
@@ -50,7 +50,7 @@ public class IronChestsRecipeProvider extends RecipeProvider {
 
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsBlocks.IRON_CHEST.get())
       .define('M', Tags.Items.INGOTS_IRON)
-      .define('S', Tags.Items.CHESTS_WOODEN)
+      .define('S', Tags.BlockItems.CHESTS_WOODEN.item())
       .pattern("MMM")
       .pattern("MSM")
       .pattern("MMM")
@@ -60,7 +60,7 @@ public class IronChestsRecipeProvider extends RecipeProvider {
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsBlocks.IRON_CHEST.get())
       .define('M', Tags.Items.INGOTS_IRON)
       .define('S', IronChestsBlocks.COPPER_CHEST.get())
-      .define('G', Tags.Items.GLASS_BLOCKS)
+      .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
       .pattern("MGM")
       .pattern("GSG")
       .pattern("MGM")
@@ -79,7 +79,7 @@ public class IronChestsRecipeProvider extends RecipeProvider {
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsBlocks.DIAMOND_CHEST.get())
       .define('M', Tags.Items.GEMS_DIAMOND)
       .define('S', IronChestsBlocks.GOLD_CHEST.get())
-      .define('G', Tags.Items.GLASS_BLOCKS)
+      .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
       .pattern("GGG")
       .pattern("MSM")
       .pattern("GGG")
@@ -96,17 +96,17 @@ public class IronChestsRecipeProvider extends RecipeProvider {
       .save(this.output, createKey(folder + "diamond_obsidian_chest"));
 
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsBlocks.CRYSTAL_CHEST.get())
-      .define('G', Tags.Items.GLASS_BLOCKS)
+      .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
       .define('S', IronChestsBlocks.DIAMOND_CHEST.get())
       .pattern("GGG")
       .pattern("GSG")
       .pattern("GGG")
-      .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+      .unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
       .save(this.output, createKey(folder + "diamond_crystal_chest"));
 
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsBlocks.DIRT_CHEST.get())
       .define('M', Ingredient.of(Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.PODZOL))
-      .define('S', Tags.Items.CHESTS_WOODEN)
+      .define('S', Tags.BlockItems.CHESTS_WOODEN.item())
       .pattern("MMM")
       .pattern("MSM")
       .pattern("MMM")
@@ -180,7 +180,7 @@ public class IronChestsRecipeProvider extends RecipeProvider {
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsItems.COPPER_TO_IRON_CHEST_UPGRADE.get())
       .define('I', Tags.Items.INGOTS_IRON)
       .define('C', Tags.Items.INGOTS_COPPER)
-      .define('G', Tags.Items.GLASS_BLOCKS)
+      .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
       .pattern("IGI")
       .pattern("GCG")
       .pattern("IGI")
@@ -199,29 +199,29 @@ public class IronChestsRecipeProvider extends RecipeProvider {
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsItems.GOLD_TO_DIAMOND_CHEST_UPGRADE.get())
       .define('M', Tags.Items.GEMS_DIAMOND)
       .define('S', Tags.Items.INGOTS_GOLD)
-      .define('G', Tags.Items.GLASS_BLOCKS)
+      .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
       .pattern("GGG")
       .pattern("MSM")
       .pattern("GGG")
-      .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+      .unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
       .save(this.output, createKey(folder + "gold_to_diamond_chest_upgrade"));
 
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsItems.DIAMOND_TO_OBSIDIAN_CHEST_UPGRADE.get())
       .define('M', Blocks.OBSIDIAN)
-      .define('G', Tags.Items.GLASS_BLOCKS)
+      .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
       .pattern("MMM")
       .pattern("MGM")
       .pattern("MMM")
-      .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+      .unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
       .save(this.output, createKey(folder + "diamond_to_obsidian_chest_upgrade"));
 
     ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, IronChestsItems.DIAMOND_TO_CRYSTAL_CHEST_UPGRADE.get())
       .define('M', Blocks.OBSIDIAN)
-      .define('G', Tags.Items.GLASS_BLOCKS)
+      .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
       .pattern("GGG")
       .pattern("GMG")
       .pattern("GGG")
-      .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+      .unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
       .save(this.output, createKey(folder + "diamond_to_crystal_chest_upgrade"));
   }
 
